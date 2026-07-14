@@ -7,6 +7,7 @@ import '../theme/app_tokens.dart';
 import '../theme/colors.dart';
 import 'brand_pill_button.dart';
 import 'bullet_card.dart';
+import 'sources_card.dart';
 import 'verdict_style.dart';
 
 final Uri _referencePdfUri = Uri.parse(
@@ -72,6 +73,8 @@ class _ResultViewState extends State<ResultView> {
           dotColor: AppColors.verdictRedFill,
         ),
         if (widget.data.redFlags.isNotEmpty) const SizedBox(height: 24),
+        SourcesCard(sources: widget.data.sources),
+        if (widget.data.sources.isNotEmpty) const SizedBox(height: 24),
         BulletCard(
           heading: 'Việc nên làm tiếp theo',
           items: widget.data.recommendedActions,

@@ -66,6 +66,37 @@ void main() {
     expect(find.text('Không chuyển tiền'), findsOneWidget);
   });
 
+  testWidgets('red verdict with sources renders the sources card', (tester) async {
+    final service = AnalyzeService(
+      client: MockClient((_) async => http.Response(
+            jsonEncode({
+              'risk_level': 'red',
+              'red_flags': ['Yêu cầu chuyển tiền trước'],
+              'matched_patterns': [],
+              'sources': [
+                {
+                  'title': 'Cảnh báo chiêu trò lừa đảo trúng thưởng',
+                  'url': 'https://vnexpress.net/canh-bao-lua-dao',
+                },
+              ],
+              'recommended_actions': ['Không chuyển tiền'],
+              'disclaimer': '',
+            }),
+            200,
+            headers: _jsonHeaders,
+          )),
+    );
+
+    await tester.pumpWidget(_wrap(CheckerScreen(service: service)));
+    await _enterAndSubmit(tester, 'Chúc mừng bạn trúng thưởng, chuyển phí ngay');
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Nguồn tham khảo'), findsOneWidget);
+    expect(find.text('Cảnh báo chiêu trò lừa đảo trúng thưởng'), findsOneWidget);
+    expect(find.text('vnexpress.net'), findsOneWidget);
+  });
+
   testWidgets('green verdict with empty red_flags hides that card', (tester) async {
     final service = AnalyzeService(
       client: MockClient((_) async => http.Response(
@@ -89,6 +120,7 @@ void main() {
 
     expect(find.text('An toàn'), findsOneWidget);
     expect(find.text('Dấu hiệu đáng ngờ'), findsNothing);
+    expect(find.text('Nguồn tham khảo'), findsNothing);
     expect(find.text('Việc nên làm tiếp theo'), findsOneWidget);
   });
 
