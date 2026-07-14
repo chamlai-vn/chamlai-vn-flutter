@@ -11,7 +11,7 @@ import '../widgets/result_view.dart';
 
 const int _maxChars = 5000;
 const _spinnerShowDelay = Duration(milliseconds: 250);
-const _loadingMinFloor = Duration(milliseconds: 1000);
+const _loadingMinFloor = Duration(milliseconds: 4000);
 
 sealed class _Outcome {}
 
@@ -100,11 +100,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
         setState(() => _state = Result(data));
       case _Err(:final error):
         setState(() {
-          _state = Failure(
-            error.kind,
-            preservedText: _textController.text,
-            retryAfter: error.retryAfter,
-          );
+          _state = Failure(error.kind, preservedText: _textController.text, retryAfter: error.retryAfter);
         });
     }
   }
@@ -126,8 +122,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
       Idle() => IdleView(controller: _textController, onSubmit: _handleSubmit),
       Loading() => const LoadingView(),
       Result(:final data) => ResultView(data: data, onReset: _handleReset),
-      Failure(:final kind, :final retryAfter) =>
-        ErrorView(kind: kind, retryAfter: retryAfter, onRetry: _handleRetry),
+      Failure(:final kind, :final retryAfter) => ErrorView(kind: kind, retryAfter: retryAfter, onRetry: _handleRetry),
     };
 
     return Scaffold(

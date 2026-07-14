@@ -48,7 +48,7 @@ class _LoadingViewState extends State<LoadingView> {
       if (reduceMotion) {
         _activeStep = _steps.length - 1;
       } else {
-        _timer = Timer.periodic(const Duration(milliseconds: 750), (t) {
+        _timer = Timer.periodic(const Duration(milliseconds: 1500), (t) {
           if (!mounted) return;
           if (_activeStep >= _steps.length - 1) {
             t.cancel();
@@ -71,10 +71,7 @@ class _LoadingViewState extends State<LoadingView> {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 56),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(22),
-      ),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(22)),
       child: Column(
         children: [
           Semantics(
@@ -82,11 +79,7 @@ class _LoadingViewState extends State<LoadingView> {
             liveRegion: true,
             child: reduceMotion
                 ? const Icon(Icons.hourglass_top_rounded, size: 40, color: AppColors.brand)
-                : const SizedBox(
-                    width: 48,
-                    height: 48,
-                    child: CircularProgressIndicator(strokeWidth: 4),
-                  ),
+                : const SizedBox(width: 48, height: 48, child: CircularProgressIndicator(strokeWidth: 4)),
           ),
           const SizedBox(height: 28),
           ConstrainedBox(
@@ -144,7 +137,10 @@ class _StepRow extends StatelessWidget {
             decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
           );
 
-    final text = Text(label, style: TextStyle(fontSize: 16, color: textColor, fontWeight: weight));
+    final text = Text(
+      label,
+      style: TextStyle(fontSize: 16, color: textColor, fontWeight: weight),
+    );
 
     return Row(
       children: [
