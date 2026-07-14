@@ -1,11 +1,11 @@
 {
-    "name": "chamlai_vn_flutter",
-    "short_name": "chamlai_vn_flutter",
+    "name": "ChậmLại",
+    "short_name": "ChậmLại",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#a9612e",
+    "theme_color": "#a9612e",
+    "description": "ChậmLại — AI phát hiện lừa đảo qua tin nhắn, email và cuộc gọi.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
